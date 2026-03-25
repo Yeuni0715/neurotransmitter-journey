@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神经递质之旅 | Neurotransmitter Journey</title>
+    <style>
+        /* 神经递质之旅 - 沉浸式体验 */
+        :root {
+            --primary-orange: #FF5E5B;
+            --primary-purple: #7B68EE;
+            --dopamine-color: #FF5E5B;
+            --serotonin-color: #4ECDC4;
+            --cortisol-color: #FF8C42;
+            --electric-blue: #4ECDC4;
+            --electric-purple: #7B68EE;
+            --background-light: #FFFFFF;
+            --background-dark: #F8FAFC;
+            --text-dark: #0F172A;
+            --text-light: #334155;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --artistic-gradient-1: linear-gradient(135deg, #FF5E5B, #7B68EE, #4ECDC4);
+            --artistic-gradient-2: linear-gradient(135deg, #7B68EE, #4ECDC4, #FF5E5B);
+            --artistic-gradient-3: linear-gradient(135deg, #4ECDC4, #FF5E5B, #7B68EE);
+            --artistic-gradient-4: linear-gradient(135deg, #FF5E5B, #FF8C42, #7B68EE);
+        }
+
+        /* 音频控制按钮 */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-purple));
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .audio-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
+        }
+
+        .audio-control.muted {
+            background: var(--text-muted);
+            box-shadow: 0 4px 15px rgba(100, 116, 139, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--background-light), var(--background-dark));
+            color: var(--text-dark);
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* 艺术化背景效果 */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 94, 91, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(123, 104, 238, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(78, 205, 196, 0.1) 0%, transparent 60%),
+                radial-gradient(circle at 30% 30%, rgba(255, 140, 66, 0.1) 0%, transparent 60%);
+            z-index: -1;
+            animation: artisticBackground 20s ease-in-out infinite;
+        }
+
+        @keyframes artisticBackground {
+            0%, 100% {
+                background-position: 0% 0%, 100% 100%, 50% 50%, 30% 30%;
+            }
+            25% {
+                background-position: 100% 0%, 0% 100%, 30% 70%, 70% 30%;
+            }
+            50% {
+                background-position: 100% 100%, 0% 0%, 70% 30%, 30% 70%;
+            }
+            75% {
+                background-position: 0% 100%, 100% 0%, 30% 30%, 70% 70%;
+            }
+        }
+
+        /* 艺术化脉冲动画背景 */
+        .pulse-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .pulse-circle {
+            position: absolute;
+            border-radius: 50%;
+            animation: pulseExpand 8s ease-out infinite;
+            background: radial-gradient(circle, currentColor 0%, transparent 70%);
+            filter: blur(10px);
+        }
+
+        .pulse-circle:nth-child(1) {
+            width: 150px;
+            height: 150px;
+            top: 15%;
+            left: 25%;
+            animation-delay: 0s;
+            color: rgba(255, 94, 91, 0.3);
+            box-shadow: 0 0 80px rgba(255, 94, 91, 0.5);
+        }
+
+        .pulse-circle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 65%;
+            left: 75%;
+            animation-delay: 2s;
+            color: rgba(123, 104, 238, 0.3);
+            box-shadow: 0 0 100px rgba(123, 104, 238, 0.5);
+        }
+
+        .pulse-circle:nth-child(3) {
+            width: 120px;
+            height: 120px;
+            top: 85%;
+            left: 15%;
+            animation-delay: 4s;
+            color: rgba(78, 205, 196, 0.3);
+            box-shadow: 0 0 60px rgba(78, 205, 196, 0.5);
+        }
+
+        .pulse-circle:nth-child(4) {
+            width: 160px;
+            height: 160px;
+            top: 5%;
+            left: 85%;
+            animation-delay: 1s;
+            color: rgba(255, 140, 66, 0.3);
+            box-shadow: 0 0 90px rgba(255, 140, 66, 0.5);
+        }
+
+        .pulse-circle:nth-child(5) {
+            width: 180px;
+            height: 180px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 3s;
+            color: rgba(123, 104, 238, 0.2);
+            box-shadow: 0 0 120px rgba(123, 104, 238, 0.4);
+        }
+
+        .pulse-circle:nth-child(6) {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            left: 70%;
+            animation-delay: 5s;
+            color: rgba(255, 94, 91, 0.2);
+            box-shadow: 0 0 50px rgba(255, 94, 91, 0.4);
+        }
+
+        .pulse-circle:nth-child(7) {
+            width: 130px;
+            height: 130px;
+            top: 70%;
+            left: 30%;
+            animation-delay: 6s;
+            color: rgba(78, 205, 196, 0.2);
+            box-shadow: 0 0 70px rgba(78, 205, 196, 0.4);
+        }
+
+        @keyframes pulseExpand {
+            0% {
+                transform: scale(0.2);
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* 神经递质控制提示 */
+        .control-hint {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .control-hint.visible {
+            opacity: 1;
+        }
+
+        /* 可拖拽的神经递质 */
+        .neurotransmitter.draggable {
+            cursor: grab;
+            transition: none;
+        }
+
+        .neurotransmitter.dragging {
+            cursor: grabbing;
+            z-index: 1000;
+            box-shadow: 0 0 30px currentColor, 0 0 50px currentColor;
+        }
+
+        /* 通用屏幕样式 */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* 启动页面 */
+        .start-content {
+            text-align: center;
+            max-width: 1200px;
+            padding: 50px 60px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .start-content h1 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            background: var(--artistic-gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { 
+                text-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            }
+            50% { 
+                text-shadow: 0 6px 25px rgba(123, 104, 238, 0.3), 0 4px 15px rgba(255, 94, 91, 0.2);
+            }
+        }
+
+        .start-content p {
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* 神经递质选择器 */
+        .neuro-selector h3 {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .neuro-options {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-bottom: 40px;
+            margin-left: 20px;
+            margin-right: 20px;
+            flex-wrap: nowrap;
+        }
+
+        .neuro-btn {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.95));
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            padding: 30px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 300px;
+            max-width: 340px;
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .neuro-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--artistic-gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .neuro-btn:hover::before {
+            transform: scaleX(1);
+        }
+
+        .neuro-btn:hover {
+            border-color: var(--primary-orange);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(255, 94, 91, 0.4), 0 5px 15px rgba(123, 104, 238, 0.3);
+        }
+
+        .neuro-btn.active {
+            border-color: var(--primary-orange);
+            background: rgba(255, 94, 91, 0.15);
+            box-shadow: 0 10px 25px rgba(255, 94, 91, 0.3);
+        }
+
+        .neuro-btn .neuro-color {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neuro-btn.dopamine .neuro-color {
+            background: var(--dopamine-color);
+            box-shadow: 0 0 20px var(--dopamine-color);
+        }
+
+        .neuro-btn.serotonin .neuro-color {
+            background: var(--serotonin-color);
+            box-shadow: 0 0 20px var(--serotonin-color);
+        }
+
+        .neuro-btn.cortisol .neuro-color {
+            background: var(--cortisol-color);
+            box-shadow: 0 0 20px var(--cortisol-color);
+        }
+
+        .neuro-btn span {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .neuro-btn small {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* 神经递质科普文本框 */
+        .neuro-info-box {
+            background: rgba(248, 250, 252, 0.8);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 3px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .neuro-btn.dopamine .neuro-info-box {
+            border-left-color: var(--dopamine-color);
+        }
+
+        .neuro-btn.serotonin .neuro-info-box {
+            border-left-color: var(--serotonin-color);
+        }
+
+        .neuro-btn.cortisol .neuro-info-box {
+            border-left-color: var(--cortisol-color);
+        }
+
+        .neuro-info-box h4 {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .neuro-btn.dopamine .neuro-info-box h4 {
+            color: var(--dopamine-color);
+        }
+
+        .neuro-btn.serotonin .neuro-info-box h4 {
+            color: var(--serotonin-color);
+        }
+
+        .neuro-btn.cortisol .neuro-info-box h4 {
+            color: var(--cortisol-color);
+        }
+
+        .neuro-info-box p {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .neuro-info-box .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .neuro-info-box .tag {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--text-muted);
+        }
+
+        /* 按钮样式 */
+        .btn-primary {
+            background: var(--artistic-gradient-1);
+            border: none;
+            border-radius: 50px;
+            padding: 18px 45px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(255, 94, 91, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 94, 91, 0.5), 0 5px 15px rgba(123, 104, 238, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-2px);
+        }
+
+        /* 游戏主界面 */
+        .game-header {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 100;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            padding: 8px 16px;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 107, 53, 0.2);
+            border-color: var(--primary-orange);
+            transform: translateX(-3px);
+        }
+
+        .timer {
+            background: var(--artistic-gradient-4);
+            padding: 12px 24px;
+            border-radius: 30px;
+            border: 2px solid var(--primary-orange);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            box-shadow: 0 0 25px rgba(255, 94, 91, 0.6), 0 0 40px rgba(255, 140, 66, 0.4);
+            animation: timerGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes timerGlow {
+            0%, 100% { 
+                box-shadow: 0 0 25px rgba(255, 94, 91, 0.6), 0 0 40px rgba(255, 140, 66, 0.4);
+            }
+            50% { 
+                box-shadow: 0 0 35px rgba(255, 94, 91, 0.8), 0 0 60px rgba(255, 140, 66, 0.6);
+            }
+        }
+
+        .neuro-info {
+            background: var(--artistic-gradient-2);
+            padding: 12px 24px;
+            border-radius: 30px;
+            border: 2px solid var(--primary-purple);
+            box-shadow: 0 0 25px rgba(123, 104, 238, 0.5), 0 0 40px rgba(78, 205, 196, 0.3);
+        }
+
+        .neuro-effect {
+            display: block;
+            font-size: 1rem;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        /* 突触间隙 */
+        .synaptic-cleft {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80%;
+            height: 60%;
+            position: relative;
+        }
+
+        .presynaptic-membrane,
+        .postsynaptic-membrane {
+            width: 200px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-purple));
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.5);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .presynaptic-membrane:hover,
+        .postsynaptic-membrane:hover {
+            box-shadow: 0 0 70px rgba(139, 92, 246, 0.7);
+            transform: scale(1.02);
+        }
+
+        .presynaptic-membrane::before,
+        .postsynaptic-membrane::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .presynaptic-membrane::after {
+            content: '🧬';
+            position: absolute;
+            top: 50%;
+            right: 50%;
+            transform: translate(50%, -50%);
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: membranePulse 3s ease-in-out infinite;
+        }
+
+        .postsynaptic-membrane::after {
+            content: '🧬';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: membranePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes membranePulse {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: translate(50%, -50%) scale(1);
+            }
+            50% { 
+                opacity: 0.6;
+                transform: translate(50%, -50%) scale(1.2);
+            }
+        }
+
+        .cleft-space {
+            width: 450px;
+            height: 450px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(248, 250, 252, 0.9));
+            border: 3px solid var(--border-color);
+            border-radius: 25px;
+            margin: 0 50px;
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(123, 104, 238, 0.2);
+        }
+
+        .cleft-space:hover {
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 40px rgba(255, 94, 91, 0.4), 0 0 60px rgba(123, 104, 238, 0.3);
+        }
+
+        .cleft-space::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at center, rgba(123, 104, 238, 0.15) 0%, transparent 70%),
+                radial-gradient(circle at 25% 25%, rgba(255, 94, 91, 0.1) 0%, transparent 60%),
+                radial-gradient(circle at 75% 75%, rgba(78, 205, 196, 0.1) 0%, transparent 60%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .cleft-space::after {
+            content: '⚡';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3.5rem;
+            opacity: 0.1;
+            animation: electricFlash 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes electricFlash {
+            0%, 90%, 100% { 
+                opacity: 0.1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            95% { 
+                opacity: 0.9;
+                transform: translate(-50%, -50%) scale(1.8);
+                text-shadow: 0 0 30px var(--electric-blue), 0 0 60px var(--electric-blue);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 0.3;
+                background-position: 0% 0%, 25% 25%, 75% 75%;
+            }
+            50% { 
+                opacity: 0.7;
+                background-position: 50% 50%, 75% 75%, 25% 25%;
+            }
+        }
+
+        /* 囊泡 */
+        .vesicles {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .vesicle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--dopamine-color);
+            box-shadow: 0 0 15px var(--dopamine-color);
+            animation: vesiclePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes vesiclePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* 受体 */
+        .receptors {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .receptor {
+            width: 55px;
+            height: 55px;
+            border: 4px solid var(--primary-purple);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 30px var(--primary-purple), inset 0 0 20px rgba(123, 104, 238, 0.4);
+            animation: receptorGlow 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(123, 104, 238, 0.3) 0%, transparent 70%);
+        }
+
+        .receptor::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary-purple);
+            box-shadow: 0 0 20px var(--primary-purple);
+            animation: receptorInnerPulse 2s ease-in-out infinite;
+        }
+
+        .receptor::after {
+            content: '🎯';
+            font-size: 1.3rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .receptor:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 45px var(--primary-purple), inset 0 0 25px rgba(123, 104, 238, 0.6);
+        }
+
+        .receptor:hover::after {
+            opacity: 1;
+        }
+
+        .receptor.active {
+            animation: receptorBinding 1s ease-in-out;
+        }
+
+        .receptor.bound {
+            animation: receptorBound 1.5s ease-in-out infinite;
+        }
+
+        @keyframes receptorGlow {
+            0%, 100% { 
+                box-shadow: 0 0 30px var(--primary-purple), inset 0 0 20px rgba(123, 104, 238, 0.4);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 50px var(--primary-purple), inset 0 0 30px rgba(123, 104, 238, 0.6);
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes receptorInnerPulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% { 
+                transform: scale(1.4);
+                opacity: 1;
+            }
+        }
+
+        @keyframes receptorBinding {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 30px var(--primary-purple), inset 0 0 20px rgba(123, 104, 238, 0.4);
+            }
+            50% {
+                transform: scale(2);
+                box-shadow: 0 0 80px var(--primary-purple), inset 0 0 50px rgba(123, 104, 238, 0.9);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 30px var(--primary-purple), inset 0 0 20px rgba(123, 104, 238, 0.4);
+            }
+        }
+
+        @keyframes receptorBound {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 30px var(--primary-purple), inset 0 0 20px rgba(123, 104, 238, 0.4);
+            }
+            50% {
+                transform: scale(1.4);
+                box-shadow: 0 0 60px var(--primary-purple), inset 0 0 35px rgba(123, 104, 238, 0.7);
+            }
+        }
+
+        /* 神经递质 */
+        .neurotransmitter {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            box-shadow: 0 0 25px currentColor, 0 0 40px currentColor;
+            animation: neurotransmitterGlow 2s ease-in-out infinite;
+            cursor: grab;
+            transition: all 0.3s ease;
+            background: radial-gradient(circle, currentColor 0%, rgba(255,255,255,0.2) 70%);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .neurotransmitter:hover {
+            transform: scale(1.4);
+            box-shadow: 0 0 40px currentColor, 0 0 60px currentColor, 0 0 80px currentColor;
+        }
+
+        .neurotransmitter:active {
+            cursor: grabbing;
+            transform: scale(1.2);
+        }
+
+        /* 多巴胺 - 圆形 */
+        .neurotransmitter.dopamine {
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--dopamine-color) 0%, rgba(255,255,255,0.3) 70%);
+        }
+
+        /* 血清素 - 六边形 */
+        .neurotransmitter.serotonin {
+            border-radius: 0;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            background: radial-gradient(circle, var(--serotonin-color) 0%, rgba(255,255,255,0.3) 70%);
+        }
+
+        /* 皮质醇 - 菱形 */
+        .neurotransmitter.cortisol {
+            border-radius: 0;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            background: radial-gradient(circle, var(--cortisol-color) 0%, rgba(255,255,255,0.3) 70%);
+        }
+
+        @keyframes neurotransmitterGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px currentColor, 0 0 30px currentColor;
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 35px currentColor, 0 0 50px currentColor, 0 0 70px currentColor;
+                transform: scale(1.1);
+            }
+        }
+
+        /* 互动指南 */
+        .interaction-guide {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            max-width: 500px;
+        }
+
+        #interaction-text {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-orange), var(--primary-purple));
+            border-radius: 25px;
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 20px var(--primary-purple);
+        }
+
+        /* 结束页面 */
+        .end-content {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .end-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 神经知识卡片 */
+        .neuro-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 1));
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: 0 25px 50px rgba(123, 104, 238, 0.3), 0 10px 30px rgba(255, 94, 91, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .neuro-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(123, 104, 238, 0.4), 0 15px 40px rgba(255, 94, 91, 0.3);
+        }
+
+        .neuro-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--artistic-gradient-1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .neuro-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--dopamine-color);
+            box-shadow: 0 0 30px var(--dopamine-color);
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .card-body {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .card-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
+
+        .card-story {
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 3px solid var(--primary-purple);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .card-story h4 {
+            color: var(--primary-purple);
+            margin-bottom: 10px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-story p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .card-facts {
+            list-style: none;
+        }
+
+        .card-facts li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-light);
+            position: relative;
+            padding-left: 35px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .card-facts li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .card-facts li:nth-child(1)::before {
+            content: '⚡';
+        }
+
+        .card-facts li:nth-child(2)::before {
+            content: '🎯';
+        }
+
+        .card-facts li:nth-child(3)::before {
+            content: '🧠';
+        }
+
+        .card-facts li:nth-child(4)::before {
+            content: '💡';
+        }
+
+        .card-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-item {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-orange);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .card-facts li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-orange);
+            font-size: 1.2rem;
+        }
+
+        .card-footer {
+            text-align: right;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* 分享按钮 */
+        .share-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-share,
+        .btn-restart {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-share {
+            background: linear-gradient(135deg, #3B82F6, #60A5FA);
+            color: #FFFFFF;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #FF6B35, #FF8C5A);
+            color: #FFFFFF;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-share:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .start-content {
+                margin: 20px;
+                padding: 30px;
+            }
+            
+            .start-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .neuro-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .neuro-btn {
+                width: 200px;
+            }
+            
+            .synaptic-cleft {
+                flex-direction: column;
+                height: 80%;
+            }
+            
+            .presynaptic-membrane,
+            .postsynaptic-membrane {
+                width: 300px;
+                height: 150px;
+            }
+            
+            .cleft-space {
+                width: 300px;
+                height: 200px;
+                margin: 20px 0;
+            }
+            
+            .vesicles {
+                top: 20px;
+                right: 50%;
+                transform: translateX(50%);
+                flex-direction: row;
+            }
+            
+            .receptors {
+                top: 110px;
+                left: 50%;
+                transform: translateX(-50%);
+                flex-direction: row;
+            }
+            
+            .game-header {
+                padding: 0 20px;
+            }
+            
+            .interaction-guide {
+                bottom: 20px;
+                padding: 0 20px;
+            }
+            
+            .end-content {
+                margin: 20px;
+                padding: 30px;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-share,
+            .btn-restart {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        /* 动画效果 */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* 电脉冲效果 */
+        .electric-pulse {
+            position: absolute;
+            border: 2px solid var(--electric-blue);
+            border-radius: 50%;
+            animation: electricPulse 1s ease-out infinite;
+        }
+
+        @keyframes electricPulse {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 200px;
+                height: 200px;
+                opacity: 0;
+            }
+        }
+
+        /* 艺术化粒子效果 */
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--primary-orange);
+            border-radius: 50%;
+            animation: particleFloat 4s ease-out infinite;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .particle.dopamine {
+            background: var(--dopamine-color);
+            box-shadow: 0 0 15px var(--dopamine-color);
+        }
+
+        .particle.serotonin {
+            background: var(--serotonin-color);
+            box-shadow: 0 0 15px var(--serotonin-color);
+        }
+
+        .particle.cortisol {
+            background: var(--cortisol-color);
+            box-shadow: 0 0 15px var(--cortisol-color);
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: translateY(-50px) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-150px) scale(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 音频控制按钮 -->
+    <button class="audio-control" id="audio-control" title="开关配音">🔊</button>
+
+    <!-- 脉冲动画背景 -->
+    <div class="pulse-background">
+        <div class="pulse-circle"></div>
+        <div class="pulse-circle"></div>
+        <div class="pulse-circle"></div>
+        <div class="pulse-circle"></div>
+        <div class="pulse-circle"></div>
+        <div class="pulse-circle"></div>
+        <div class="pulse-circle"></div>
+    </div>
+
+    <!-- 控制提示 -->
+    <div class="control-hint" id="control-hint">🖱️ 拖拽神经递质来控制它们的移动</div>
+
+    <!-- 启动页面 -->
+    <div id="start-screen" class="screen">
+        <div class="start-content">
+            <h1>🧠 神经递质之旅</h1>
+            <p>在60秒内，扮演一粒神经递质，体验情绪传递的奇妙旅程</p>
+            <div class="neuro-selector">
+                <h3>选择你的神经递质：</h3>
+                <div class="neuro-options">
+                    <button class="neuro-btn dopamine active" data-type="dopamine">
+                        <div class="neuro-color"></div>
+                        <span>多巴胺</span>
+                        <small>快乐分子</small>
+                        <div class="neuro-info-box">
+                            <h4>🎉 奖励机制</h4>
+                            <p>负责传递愉悦和奖励信号，当你吃到喜欢的食物或完成目标时会释放，让你感到快乐和满足。</p>
+                            <div class="tags">
+                                <span class="tag">快乐</span>
+                                <span class="tag">奖励</span>
+                                <span class="tag">动机</span>
+                            </div>
+                        </div>
+                    </button>
+                    <button class="neuro-btn serotonin" data-type="serotonin">
+                        <div class="neuro-color"></div>
+                        <span>血清素</span>
+                        <small>情绪稳定剂</small>
+                        <div class="neuro-info-box">
+                            <h4>😌 情绪调节</h4>
+                            <p>帮助你保持稳定的情绪状态，调节睡眠和食欲，当你感到平静和满足时它就在默默工作。</p>
+                            <div class="tags">
+                                <span class="tag">平静</span>
+                                <span class="tag">睡眠</span>
+                                <span class="tag">满足</span>
+                            </div>
+                        </div>
+                    </button>
+                    <button class="neuro-btn cortisol" data-type="cortisol">
+                        <div class="neuro-color"></div>
+                        <span>皮质醇</span>
+                        <small>压力激素</small>
+                        <div class="neuro-info-box">
+                            <h4>⚡ 压力应对</h4>
+                            <p>身体的"警报系统"，在紧急情况下帮助你提高警觉性和反应速度，但长期过高会影响健康。</p>
+                            <div class="tags">
+                                <span class="tag">警觉</span>
+                                <span class="tag">应激</span>
+                                <span class="tag">能量</span>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <button id="start-btn" class="btn-primary">开始旅程</button>
+        </div>
+    </div>
+
+    <!-- 游戏主界面 -->
+    <div id="game-screen" class="screen hidden">
+        <div class="game-header">
+            <button class="back-btn" onclick="goBackToStart()">
+                <span>←</span> 返回
+            </button>
+            <div class="timer">
+                <span id="time-left">60</span>秒
+            </div>
+            <div class="neuro-info">
+                <span id="current-neuro">多巴胺</span>
+                <span class="neuro-effect" id="neuro-effect">快乐传递</span>
+            </div>
+            <button class="sound-control" onclick="toggleMute()" id="mute-btn">
+                <span id="sound-icon">🔊</span>
+            </button>
+        </div>
+        
+        <div class="synaptic-cleft">
+            <!-- 突触前膜 -->
+            <div class="presynaptic-membrane">
+                <div class="vesicles" id="vesicles">
+                    <!-- 神经递质囊泡 -->
+                </div>
+            </div>
+            
+            <!-- 突触间隙 -->
+            <div class="cleft-space" id="cleft-space">
+                <!-- 神经递质将在这里移动 -->
+            </div>
+            
+            <!-- 突触后膜 -->
+            <div class="postsynaptic-membrane">
+                <div class="receptors" id="receptors">
+                    <!-- 受体 -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="interaction-guide">
+            <div id="interaction-text">准备释放神经递质...</div>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结束页面 -->
+    <div id="end-screen" class="screen hidden">
+        <div class="end-content">
+            <h2>🎉 旅程完成！</h2>
+            <div class="neuro-card" id="neuro-card">
+                <div class="card-header">
+                    <div class="neuro-icon" id="neuro-icon">🧠</div>
+                    <h3 id="card-title">多巴胺</h3>
+                </div>
+                <div class="card-body">
+                    <p id="card-description">多巴胺是一种快乐分子，负责传递愉悦和奖励信号。</p>
+                    <div class="card-story">
+                        <h4>📖 神经递质的故事</h4>
+                        <p id="card-story-text">当你吃到喜欢的食物时，大脑会释放多巴胺，让你感到快乐和满足。这种奖励机制帮助我们记住有益的行为。</p>
+                    </div>
+                    <ul id="card-facts">
+                        <li>参与奖励机制</li>
+                        <li>调节运动控制</li>
+                        <li>影响学习和记忆</li>
+                    </ul>
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-speed">⚡ 快速</div>
+                            <div class="stat-label">传递速度</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-impact">🎯 强力</div>
+                            <div class="stat-label">影响程度</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span>神经递质之旅 | 2026</span>
+                </div>
+            </div>
+            <div class="share-buttons">
+                <button class="btn-share" onclick="shareCard()">📱 分享卡片</button>
+                <button class="btn-restart" onclick="restartGame()">🔄 重新体验</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 音频系统
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        let masterVolume = 0.3;
+        let backgroundMusic = null;
+        let isMuted = false;
+
+        // 音效生成器
+        function createOscillatorSound(frequency, type, duration, volume = 1) {
+            if (isMuted) return;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.type = type;
+            oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+            
+            gainNode.gain.setValueAtTime(volume * masterVolume, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        // 按钮点击音效
+        function playClickSound() {
+            createOscillatorSound(800, 'sine', 0.1, 0.5);
+        }
+
+        // 神经递质释放音效
+        function playReleaseSound() {
+            createOscillatorSound(600, 'triangle', 0.3, 0.6);
+            setTimeout(() => createOscillatorSound(800, 'sine', 0.2, 0.4), 100);
+        }
+
+        // 结合受体音效
+        function playBindingSound() {
+            createOscillatorSound(400, 'sine', 0.4, 0.7);
+            setTimeout(() => createOscillatorSound(600, 'triangle', 0.3, 0.5), 200);
+            setTimeout(() => createOscillatorSound(800, 'sine', 0.2, 0.3), 400);
+        }
+
+        // 电脉冲音效
+        function playElectricSound() {
+            createOscillatorSound(1200, 'sawtooth', 0.15, 0.4);
+            setTimeout(() => createOscillatorSound(1500, 'sine', 0.1, 0.2), 100);
+        }
+
+        // 粒子音效
+        function playParticleSound() {
+            createOscillatorSound(2000, 'sine', 0.05, 0.2);
+        }
+
+        // 游戏完成音效
+        function playCompleteSound() {
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+            notes.forEach((freq, index) => {
+                setTimeout(() => {
+                    createOscillatorSound(freq, 'sine', 0.3, 0.6);
+                }, index * 150);
+            });
+        }
+
+        // 背景音乐生成（已禁用）
+        function createBackgroundMusic() {
+            // 背景音乐已被禁用
+        }
+
+        // 停止背景音乐（已禁用）
+        function stopBackgroundMusic() {
+            // 背景音乐已被禁用
+        }
+
+        // 音量控制
+        function setVolume(volume) {
+            masterVolume = volume;
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            if (isMuted) {
+                stopBackgroundMusic();
+            } else {
+                createBackgroundMusic();
+            }
+        }
+
+        // 神经递质之旅 - 互动逻辑
+        let currentNeuroType = 'dopamine';
+        let gameState = 'start';
+        let timer = 60;
+        let timerInterval;
+        let progress = 0;
+        let progressInterval;
+        let isDragging = false;
+        let draggedElement = null;
+        let dragOffsetX = 0;
+        let dragOffsetY = 0;
+
+        // 神经递质数据
+        const neuroData = {
+            dopamine: {
+                name: '多巴胺',
+                color: '#FF6B35',
+                effect: '快乐传递',
+                description: '多巴胺是一种快乐分子，负责传递愉悦和奖励信号。',
+                story: '当你吃到喜欢的食物时，大脑会释放多巴胺，让你感到快乐和满足。这种奖励机制帮助我们记住有益的行为。',
+                facts: [
+                    '参与奖励机制',
+                    '调节运动控制',
+                    '影响学习和记忆',
+                    '促进动机和专注'
+                ],
+                stats: {
+                    speed: '⚡ 快速',
+                    impact: '🎯 强力'
+                },
+                icon: '🎉'
+            },
+            serotonin: {
+                name: '血清素',
+                color: '#3B82F6',
+                effect: '情绪稳定',
+                description: '血清素是一种情绪稳定剂，有助于调节心情和睡眠。',
+                story: '血清素就像你大脑中的"情绪调节器"，当你感到平静和满足时，它就在默默工作。它帮助你保持稳定的情绪状态。',
+                facts: [
+                    '调节情绪和睡眠',
+                    '影响食欲和消化',
+                    '增强幸福感',
+                    '调节体温和血压'
+                ],
+                stats: {
+                    speed: '🐢 稳定',
+                    impact: '🌊 持久'
+                },
+                icon: '😌'
+            },
+            cortisol: {
+                name: '皮质醇',
+                color: '#EF4444',
+                effect: '压力应对',
+                description: '皮质醇是一种压力激素，帮助身体应对紧急情况。',
+                story: '当你面临压力时，皮质醇就像身体的"警报系统"，帮助你提高警觉性和反应速度，但长期过高会影响健康。',
+                facts: [
+                    '应对压力反应',
+                    '调节血糖水平',
+                    '影响免疫系统',
+                    '影响记忆和注意力'
+                ],
+                stats: {
+                    speed: '⚡ 爆发',
+                    impact: '🔥 短暂'
+                },
+                icon: '⚡'
+            }
+        };
+
+        // 初始化
+        function init() {
+            setupEventListeners();
+            createVesicles();
+            createReceptors();
+            setupDragAndDrop();
+            showControlHint();
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 神经递质选择
+            document.querySelectorAll('.neuro-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.neuro-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentNeuroType = btn.dataset.type;
+                    createVesicles();
+                });
+            });
+
+            // 开始按钮
+            document.getElementById('start-btn').addEventListener('click', startGame);
+
+            // 重新开始
+            window.restartGame = restartGame;
+
+            // 分享卡片
+            window.shareCard = shareCard;
+
+            // 返回开始页面
+            window.goBackToStart = goBackToStart;
+            
+            // 音频控制按钮
+            document.getElementById('audio-control').addEventListener('click', () => {
+                isMuted = !isMuted;
+                const audioBtn = document.getElementById('audio-control');
+                
+                if (!isMuted) {
+                    audioBtn.textContent = '🔊';
+                    audioBtn.classList.remove('muted');
+                    createBackgroundMusic();
+                } else {
+                    audioBtn.textContent = '🔇';
+                    audioBtn.classList.add('muted');
+                    stopBackgroundMusic();
+                }
+            });
+        }
+
+        // 创建囊泡
+        function createVesicles() {
+            const vesiclesContainer = document.getElementById('vesicles');
+            vesiclesContainer.innerHTML = '';
+            
+            for (let i = 0; i < 5; i++) {
+                const vesicle = document.createElement('div');
+                vesicle.className = 'vesicle';
+                vesicle.style.background = neuroData[currentNeuroType].color;
+                vesicle.style.boxShadow = `0 0 15px ${neuroData[currentNeuroType].color}`;
+                vesiclesContainer.appendChild(vesicle);
+            }
+        }
+
+        // 创建受体
+        function createReceptors() {
+            const receptorsContainer = document.getElementById('receptors');
+            receptorsContainer.innerHTML = '';
+            
+            for (let i = 0; i < 4; i++) {
+                const receptor = document.createElement('div');
+                receptor.className = 'receptor';
+                receptorsContainer.appendChild(receptor);
+            }
+        }
+
+        // 开始游戏
+        function startGame() {
+            gameState = 'playing';
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            
+            // 播放点击音效
+            playClickSound();
+            
+            // 开始背景音乐
+            createBackgroundMusic();
+            
+            // 更新神经递质信息
+            document.getElementById('current-neuro').textContent = neuroData[currentNeuroType].name;
+            document.getElementById('neuro-effect').textContent = neuroData[currentNeuroType].effect;
+            
+            // 重置进度
+            progress = 0;
+            document.getElementById('progress').style.width = '0%';
+            
+            // 开始倒计时
+            startTimer();
+            
+            // 开始游戏流程
+            startGameFlow();
+        }
+
+        // 开始倒计时
+        function startTimer() {
+            timer = 60;
+            document.getElementById('time-left').textContent = timer;
+            
+            if (timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                timer--;
+                document.getElementById('time-left').textContent = timer;
+                
+                if (timer <= 0) {
+                    clearInterval(timerInterval);
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        // 开始游戏流程
+        function startGameFlow() {
+            // 阶段1：释放神经递质
+            setTimeout(() => {
+                updateInteractionText('释放神经递质...');
+                releaseNeurotransmitters();
+                
+                // 阶段2：穿越突触间隙
+                setTimeout(() => {
+                    updateInteractionText('穿越突触间隙...');
+                    moveNeurotransmitters();
+                    
+                    // 阶段3：与受体结合
+                    setTimeout(() => {
+                        updateInteractionText('与受体结合...');
+                        bindToReceptors();
+                        
+                        // 完成游戏
+                        setTimeout(() => {
+                            endGame();
+                        }, 15000); // 15秒完成结合
+                    }, 20000); // 20秒穿越
+                }, 15000); // 15秒释放
+            }, 5000); // 5秒准备
+        }
+
+        // 更新互动文本
+        function updateInteractionText(text) {
+            document.getElementById('interaction-text').textContent = text;
+        }
+
+        // 更新进度
+        function updateProgress(value) {
+            progress = value;
+            document.getElementById('progress').style.width = `${progress}%`;
+        }
+
+        // 释放神经递质
+        function releaseNeurotransmitters() {
+            const vesicles = document.querySelectorAll('.vesicle');
+            const cleftSpace = document.getElementById('cleft-space');
+            
+            vesicles.forEach((vesicle, index) => {
+                setTimeout(() => {
+                    // 囊泡破裂效果
+                    vesicle.style.animation = 'none';
+                    vesicle.style.transform = 'scale(1.5)';
+                    vesicle.style.opacity = '0';
+                    
+                    // 播放释放音效
+                    playReleaseSound();
+                    
+                    // 创建神经递质
+                    for (let i = 0; i < 3; i++) {
+                        createNeurotransmitter(cleftSpace, index);
+                    }
+                    
+                    // 电脉冲效果
+                    createElectricPulse(vesicle);
+                    playElectricSound();
+                    
+                }, index * 1000);
+            });
+            
+            // 更新进度
+            updateProgress(33);
+        }
+
+        // 创建神经递质
+        function createNeurotransmitter(container, index) {
+            const neurotransmitter = document.createElement('div');
+            neurotransmitter.className = `neurotransmitter ${currentNeuroType}`;
+            neurotransmitter.style.color = neuroData[currentNeuroType].color;
+            neurotransmitter.style.background = neuroData[currentNeuroType].color;
+            
+            // 从囊泡位置开始
+            const vesicleRect = document.querySelectorAll('.vesicle')[index].getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+            
+            neurotransmitter.style.left = '0px';
+            neurotransmitter.style.top = `${Math.random() * 300 + 50}px`;
+            
+            container.appendChild(neurotransmitter);
+            
+            return neurotransmitter;
+        }
+
+        // 创建电脉冲效果
+        function createElectricPulse(element) {
+            const pulse = document.createElement('div');
+            pulse.className = 'electric-pulse';
+            
+            const rect = element.getBoundingClientRect();
+            const containerRect = element.parentElement.parentElement.getBoundingClientRect();
+            
+            pulse.style.left = `${rect.left - containerRect.left + rect.width / 2}px`;
+            pulse.style.top = `${rect.top - containerRect.top + rect.height / 2}px`;
+            
+            element.parentElement.parentElement.appendChild(pulse);
+            
+            setTimeout(() => {
+                pulse.remove();
+            }, 1000);
+        }
+
+        // 神经递质移动
+        function moveNeurotransmitters() {
+            const neurotransmitters = document.querySelectorAll('.neurotransmitter');
+            
+            neurotransmitters.forEach((nt, index) => {
+                setTimeout(() => {
+                    nt.style.transition = 'all 5s ease-in-out';
+                    nt.style.left = '380px';
+                    nt.style.top = `${Math.random() * 300 + 50}px`;
+                    
+                    // 创建粒子效果
+                    createParticles(nt);
+                }, index * 500);
+            });
+            
+            // 更新进度
+            updateProgress(66);
+        }
+
+        // 创建粒子效果
+        function createParticles(element) {
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = `particle ${currentNeuroType}`;
+                particle.style.color = neuroData[currentNeuroType].color;
+                particle.style.background = neuroData[currentNeuroType].color;
+                
+                const rect = element.getBoundingClientRect();
+                const containerRect = element.parentElement.getBoundingClientRect();
+                
+                particle.style.left = `${rect.left - containerRect.left + rect.width / 2}px`;
+                particle.style.top = `${rect.top - containerRect.top + rect.height / 2}px`;
+                
+                // 随机角度和距离
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 50 + 20;
+                const targetX = Math.cos(angle) * distance;
+                const targetY = Math.sin(angle) * distance;
+                
+                // 应用动画
+                particle.style.transition = `all 4s ease-out`;
+                setTimeout(() => {
+                    particle.style.transform = `translate(${targetX}px, ${targetY}px)`;
+                }, 10);
+                
+                element.parentElement.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 4000);
+            }
+        }
+
+        // 与受体结合
+        function bindToReceptors() {
+            const neurotransmitters = document.querySelectorAll('.neurotransmitter');
+            const receptors = document.querySelectorAll('.receptor');
+            
+            neurotransmitters.forEach((nt, index) => {
+                if (index < receptors.length) {
+                    const receptor = receptors[index];
+                    const receptorRect = receptor.getBoundingClientRect();
+                    const containerRect = nt.parentElement.getBoundingClientRect();
+                    
+                    setTimeout(() => {
+                        nt.style.transition = 'all 3s ease-in-out';
+                        nt.style.left = `${receptorRect.left - containerRect.left - 10}px`;
+                        nt.style.top = `${receptorRect.top - containerRect.top + receptorRect.height / 2 - 10}px`;
+                        
+                        // 结合效果
+                        setTimeout(() => {
+                            // 激活受体动画
+                            receptor.classList.add('active');
+                            
+                            // 播放结合音效
+                            playBindingSound();
+                            
+                            // 神经递质结合效果
+                            nt.style.transform = 'scale(2)';
+                            nt.style.opacity = '0.3';
+                            
+                            // 创建强烈的电脉冲
+                            createElectricPulse(receptor);
+                            createElectricPulse(receptor);
+                            createElectricPulse(receptor);
+                            
+                            // 创建大量粒子
+                            for (let i = 0; i < 8; i++) {
+                                setTimeout(() => {
+                                    createBindingParticle(receptor);
+                                    playParticleSound();
+                                }, i * 100);
+                            }
+                            
+                            // 延迟后设置为持续结合状态
+                            setTimeout(() => {
+                                receptor.classList.remove('active');
+                                receptor.classList.add('bound');
+                            }, 800);
+                            
+                        }, 3000);
+                    }, index * 1000);
+                }
+            });
+            
+            // 更新进度
+            updateProgress(100);
+        }
+
+        // 结束游戏
+        function endGame() {
+            gameState = 'ended';
+            clearInterval(timerInterval);
+            
+            // 停止背景音乐
+            stopBackgroundMusic();
+            
+            // 播放完成音效
+            playCompleteSound();
+            
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+            
+            // 更新知识卡片
+            updateNeuroCard();
+        }
+
+        // 更新神经知识卡片
+        function updateNeuroCard() {
+            const neuro = neuroData[currentNeuroType];
+            
+            document.getElementById('card-title').textContent = neuro.name;
+            document.getElementById('card-description').textContent = neuro.description;
+            document.getElementById('card-story-text').textContent = neuro.story;
+            
+            const neuroIcon = document.getElementById('neuro-icon');
+            neuroIcon.textContent = neuro.icon;
+            neuroIcon.style.background = neuro.color;
+            neuroIcon.style.boxShadow = `0 0 30px ${neuro.color}`;
+            
+            const factsList = document.getElementById('card-facts');
+            factsList.innerHTML = '';
+            
+            neuro.facts.forEach(fact => {
+                const li = document.createElement('li');
+                li.textContent = fact;
+                factsList.appendChild(li);
+            });
+
+            // 更新统计数据
+            document.getElementById('stat-speed').textContent = neuro.stats.speed;
+            document.getElementById('stat-impact').textContent = neuro.stats.impact;
+        }
+
+        // 返回开始页面
+        function goBackToStart() {
+            gameState = 'start';
+            clearInterval(timerInterval);
+            
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+            
+            // 清理神经递质
+            document.getElementById('cleft-space').innerHTML = '';
+            
+            // 重新创建囊泡和受体
+            createVesicles();
+            createReceptors();
+        }
+
+        // 重新开始
+        function restartGame() {
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+            
+            // 清理神经递质
+            document.getElementById('cleft-space').innerHTML = '';
+            
+            // 重新创建囊泡和受体
+            createVesicles();
+            createReceptors();
+        }
+
+        // 分享卡片
+        function shareCard() {
+            const neuro = neuroData[currentNeuroType];
+            const shareText = `我刚刚完成了神经递质之旅，了解了${neuro.name}的神奇作用！${neuro.description} #神经递质之旅 #科学教育`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: '神经递质之旅',
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else {
+                // 复制到剪贴板
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('分享文本已复制到剪贴板！');
+                });
+            }
+        }
+
+        // 设置拖拽功能
+        function setupDragAndDrop() {
+            document.addEventListener('mousedown', handleMouseDown);
+            document.addEventListener('mousemove', handleMouseMove);
+            document.addEventListener('mouseup', handleMouseUp);
+            
+            // 触摸事件支持
+            document.addEventListener('touchstart', handleTouchStart, { passive: false });
+            document.addEventListener('touchmove', handleTouchMove, { passive: false });
+            document.addEventListener('touchend', handleTouchEnd);
+        }
+
+        function handleMouseDown(e) {
+            if (e.target.classList.contains('neurotransmitter') && gameState === 'playing') {
+                isDragging = true;
+                draggedElement = e.target;
+                draggedElement.classList.add('draggable', 'dragging');
+                
+                const rect = draggedElement.getBoundingClientRect();
+                dragOffsetX = e.clientX - rect.left;
+                dragOffsetY = e.clientY - rect.top;
+                
+                e.preventDefault();
+            }
+        }
+
+        function handleMouseMove(e) {
+            if (!isDragging || !draggedElement) return;
+            
+            const container = draggedElement.parentElement;
+            const containerRect = container.getBoundingClientRect();
+            
+            let newX = e.clientX - containerRect.left - dragOffsetX;
+            let newY = e.clientY - containerRect.top - dragOffsetY;
+            
+            // 限制在容器范围内
+            newX = Math.max(0, Math.min(newX, containerRect.width - 20));
+            newY = Math.max(0, Math.min(newY, containerRect.height - 20));
+            
+            draggedElement.style.left = `${newX}px`;
+            draggedElement.style.top = `${newY}px`;
+            
+            // 创建拖拽粒子效果
+            if (Math.random() > 0.8) {
+                createDragParticle(draggedElement);
+            }
+        }
+
+        function handleMouseUp() {
+            if (draggedElement) {
+                draggedElement.classList.remove('draggable', 'dragging');
+                checkReceptorBinding(draggedElement);
+            }
+            isDragging = false;
+            draggedElement = null;
+        }
+
+        function handleTouchStart(e) {
+            if (e.target.classList.contains('neurotransmitter') && gameState === 'playing') {
+                const touch = e.touches[0];
+                isDragging = true;
+                draggedElement = e.target;
+                draggedElement.classList.add('draggable', 'dragging');
+                
+                const rect = draggedElement.getBoundingClientRect();
+                dragOffsetX = touch.clientX - rect.left;
+                dragOffsetY = touch.clientY - rect.top;
+                
+                e.preventDefault();
+            }
+        }
+
+        function handleTouchMove(e) {
+            if (!isDragging || !draggedElement) return;
+            
+            const touch = e.touches[0];
+            const container = draggedElement.parentElement;
+            const containerRect = container.getBoundingClientRect();
+            
+            let newX = touch.clientX - containerRect.left - dragOffsetX;
+            let newY = touch.clientY - containerRect.top - dragOffsetY;
+            
+            // 限制在容器范围内
+            newX = Math.max(0, Math.min(newX, containerRect.width - 20));
+            newY = Math.max(0, Math.min(newY, containerRect.height - 20));
+            
+            draggedElement.style.left = `${newX}px`;
+            draggedElement.style.top = `${newY}px`;
+            
+            if (Math.random() > 0.8) {
+                createDragParticle(draggedElement);
+            }
+            
+            e.preventDefault();
+        }
+
+        function handleTouchEnd() {
+            if (draggedElement) {
+                draggedElement.classList.remove('draggable', 'dragging');
+                checkReceptorBinding(draggedElement);
+            }
+            isDragging = false;
+            draggedElement = null;
+        }
+
+        function createDragParticle(element) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.color = neuroData[currentNeuroType].color;
+            particle.style.background = neuroData[currentNeuroType].color;
+            
+            const rect = element.getBoundingClientRect();
+            const containerRect = element.parentElement.getBoundingClientRect();
+            
+            particle.style.left = `${rect.left - containerRect.left + rect.width / 2}px`;
+            particle.style.top = `${rect.top - containerRect.top + rect.height / 2}px`;
+            
+            element.parentElement.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 3000);
+        }
+
+        function checkReceptorBinding(neurotransmitter) {
+            const receptors = document.querySelectorAll('.receptor');
+            const ntRect = neurotransmitter.getBoundingClientRect();
+            
+            receptors.forEach(receptor => {
+                const receptorRect = receptor.getBoundingClientRect();
+                
+                // 检查是否与受体重叠
+                if (isOverlapping(ntRect, receptorRect)) {
+                    // 触发结合效果
+                    triggerBindingEffect(neurotransmitter, receptor);
+                }
+            });
+        }
+
+        function isOverlapping(rect1, rect2) {
+            return !(rect1.right < rect2.left || 
+                     rect1.left > rect2.right || 
+                     rect1.bottom < rect2.top || 
+                     rect1.top > rect2.bottom);
+        }
+
+        function triggerBindingEffect(neurotransmitter, receptor) {
+            // 神经递质结合效果
+            neurotransmitter.style.transform = 'scale(1.5)';
+            neurotransmitter.style.opacity = '0.5';
+            
+            // 受体激活效果
+            receptor.style.boxShadow = `0 0 40px ${neuroData[currentNeuroType].color}`;
+            
+            // 创建电脉冲
+            createElectricPulse(receptor);
+            
+            // 创建结合粒子效果
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createBindingParticle(receptor);
+                }, i * 100);
+            }
+            
+            // 更新进度
+            const currentProgress = parseInt(document.getElementById('progress').style.width) || 0;
+            if (currentProgress < 100) {
+                updateProgress(Math.min(currentProgress + 10, 100));
+            }
+        }
+
+        function createBindingParticle(receptor) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.color = neuroData[currentNeuroType].color;
+            particle.style.background = neuroData[currentNeuroType].color;
+            
+            const rect = receptor.getBoundingClientRect();
+            const containerRect = receptor.parentElement.parentElement.getBoundingClientRect();
+            
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 30 + Math.random() * 20;
+            
+            particle.style.left = `${rect.left - containerRect.left + rect.width / 2 + Math.cos(angle) * distance}px`;
+            particle.style.top = `${rect.top - containerRect.top + rect.height / 2 + Math.sin(angle) * distance}px`;
+            
+            receptor.parentElement.parentElement.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 2000);
+        }
+
+        function showControlHint() {
+            const hint = document.getElementById('control-hint');
+            setTimeout(() => {
+                hint.classList.add('visible');
+            }, 1000);
+            
+            // 5秒后自动隐藏
+            setTimeout(() => {
+                hint.classList.remove('visible');
+            }, 6000);
+        }
+
+        // 页面加载完成后初始化
+        window.addEventListener('load', init);
+
+        // 控制台欢迎信息
+        console.log('%c🧠 神经递质之旅', 'color: #FF6B35; font-size: 20px; font-weight: bold;');
+        console.log('%c在60秒内体验神经递质的奇妙旅程', 'color: #8B5CF6; font-size: 14px;');
+    </script>
+</body>
+</html>
